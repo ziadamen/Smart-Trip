@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Trip | Intelligent Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">✦ Smart<span>Trip</span></a><nav><a href="#planner">Trip planner</a><a href="#explore">Explore</a><a href="#how">How it works</a></nav><a class="nav-cta" href="#planner">Plan a trip ↗</a></header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">YOUR SMARTER WAY TO EXPLORE</div><h1>Plan smarter.<br><em>Explore more.</em></h1><p>Build a trip that makes every hour and every pound count. Smart Trip compares algorithmic strategies to find attractions that fit your time and budget.</p><a class="primary-btn" href="#planner">Build my itinerary <span>→</span></a><div class="hero-stats"><div><b>5</b><small>Egyptian cities</small></div><div><b>30</b><small>Sample attractions</small></div><div><b>2</b><small>Algorithms compared</small></div></div></div>
+  <div class="hero-art"><div class="hero-photo"></div><div class="floating-card"><span class="tiny-label">YOUR NEXT ADVENTURE</span><strong>Egypt, your way.</strong><small>Time • Budget • Discovery</small><div class="mini-route"><i></i><i></i><i></i><i></i></div></div><div class="round-stamp">GO<br>EXPLORE</div></div>
+</section>
+<section class="section planner-section" id="planner">
+  <div class="section-heading"><div><div class="eyebrow">PERSONALIZED PLANNING</div><h2>Your trip, optimized.</h2><p>Tell us what you have to spend. We'll find the best combination.</p></div><div class="step-pill">01 <span>SET YOUR LIMITS</span></div></div>
+  <div class="planner-grid">
+    <form id="planner-form" class="planner-form">
+      <label>Destination<select id="city" required>{% for city in cities %}<option value="{{ city }}" {% if city == "Cairo" %}selected{% endif %}>{{ city }}</option>{% endfor %}</select></label>
+      <div class="two-col"><label>Budget (EGP)<input id="budget" type="number" min="0" value="1500" required></label><label>Available time (hours)<input id="hours" type="number" min="0.5" max="24" step="0.5" value="8" required></label></div>
+      <label>What would you like to explore?</label>
+      <div class="category-list">{% for cat in ["Historical","Museum","Nature","Entertainment","Shopping","Cultural"] %}<label class="check"><input type="checkbox" value="{{cat}}" checked><span>{{cat}}</span></label>{% endfor %}</div>
+      <label>Optimization strategy<select id="strategy"><option value="compare">Compare both algorithms</option><option value="greedy">Greedy only</option><option value="backtracking">Backtracking only</option></select></label>
+      <button class="primary-btn full" type="submit">Generate my trip <span>✦</span></button>
+      <p class="form-note">Sample attraction prices are for demonstration and may not reflect current ticket prices.</p>
+    </form>
+    <div class="planner-aside"><div class="aside-icon">✧</div><h3>Not just a list of places.</h3><p>Our planner treats your trip as a constrained optimization problem. It balances attraction value, entry cost and visit duration.</p><div class="algorithm-tags"><span>GREEDY</span><span>RECURSION</span><span>BACKTRACKING</span></div><div class="aside-bottom"><b>One goal</b><span>Make the most of your day.</span></div></div>
+  </div>
+</section>
+<section class="section results-section" id="results" hidden>
+  <div class="section-heading"><div><div class="eyebrow">YOUR GENERATED PLAN</div><h2>Here's your itinerary.</h2><p id="result-subtitle"></p></div><button class="secondary-btn" id="new-plan">← Edit trip</button></div>
+  <div id="result-cards" class="result-cards"></div>
+  <div class="comparison" id="comparison"></div>
+  <div class="map-wrap"><div class="map-heading"><div><h3>Your places on the map</h3><p>Numbered markers show the selected attraction sequence.</p></div><span class="map-key">● Selected attractions</span></div><div id="map"></div></div>
+</section>
+<section class="section" id="explore"><div class="section-heading"><div><div class="eyebrow">DISCOVER EGYPT</div><h2>Find your kind of wonder.</h2><p>A sample collection of destinations and experiences.</p></div></div><div class="attraction-grid" id="attraction-grid">{% for a in attractions %}<article class="attraction-card" data-city="{{a.city}}" data-category="{{a.category}}"><div class="attraction-visual visual-{{ loop.index % 5 }}"><span>{{a.city}}</span><b>{{a.name}}</b></div><div class="attraction-meta"><span>{{a.category}}</span><span>{{a.cost}} EGP · {{a.duration}}h</span></div></article>{% endfor %}</div></section>
+<section class="section how-section" id="how"><div class="eyebrow">UNDER THE HOOD</div><h2>Two algorithms.<br>One smarter decision.</h2><div class="how-grid"><article><div class="number">01</div><h3>Greedy algorithm</h3><p>Ranks attractions by a value-to-resource priority, then makes fast local choices while budget and time remain.</p><code>Fast heuristic · O(n log n)</code></article><article><div class="number">02</div><h3>Recursive backtracking</h3><p>Explores include/exclude decisions recursively and keeps the best feasible combination found.</p><code>Exact search · O(2ⁿ) worst case</code></article></div><p class="disclaimer">Educational prototype: visit duration excludes travel time between attractions. Map lines connect locations directly and are not road directions.</p></section>
+</main>
+<footer><a class="brand" href="/">✦ Smart<span>Trip</span></a><p>Made for curious minds and smarter journeys.</p><small>University Problem Solving Project · Greedy & Recursion</small></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
